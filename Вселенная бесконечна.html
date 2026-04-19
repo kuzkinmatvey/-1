@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вселенная бесконечна?/Noize MC/Сэмплухи</title>
+<style>
+body {
+background-image: url('./static5/фон.jpg');
+background-size: cover;
+background-repeat: no-repeat;
+background-attachment: fixed;
+background-position: center;
+margin: 0;
+padding: 0;
+font-family: Times New Romane;
+color: #333;
+}
+
+.content {
+background-color: rgba(255, 255, 255, 0.9);
+padding: 20px;
+margin: 20px;
+border-radius: 10px;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+
+nav ul {
+list-style: none;
+padding: 0;
+text-align: center;
+}
+
+nav ul li {
+display: inline;
+margin-right: 15px;
+}
+
+nav ul li a {
+text-decoration: none;
+color: #007BFF;
+font-weight: bold;
+transition: color 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+color: #0056b3;
+}
+
+section {
+margin-bottom: 20px;
+}
+
+img {
+max-width: 100%;
+height: auto;
+display: block;
+margin: 10px auto;
+}
+
+.modal {
+display: none;
+position: fixed;
+z-index: 1;
+padding-top: 100px;
+left: 0;
+top: 0;
+width: 100%;
+height: 100%;
+overflow: auto;
+background-color: rgba(0, 0, 0, 0.5);
+animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+.modal-content {
+background-color: #fefefe;
+margin: auto;
+padding: 20px;
+border: 1px solid #888;
+width: 80%;
+border-radius: 10px;
+animation: slideIn 0.5s;
+}
+
+@keyframes slideIn {
+from { transform: translateY(-50px); }
+to { transform: translateY(0); }
+}
+
+.close {
+color: #aaa;
+float: right;
+font-size: 28px;
+font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+color: black;
+text-decoration: none;
+cursor: pointer;
+}
+
+footer {
+background-color: #321;
+color: white;
+text-align: center;
+padding: 10px 0;
+position: fixed;
+bottom: 0;
+width: 100%;
+}
+
+footer p {
+margin: 5px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="content">
+<header>
+<h1><img src="static5/лого.jpg" width="500"></h1>
+</header>
+
+<nav>
+<ul>
+<li><a href="Главная.html">Главная</a></li>
+<li><a href="Что же это такое.html">Что же это такое?</a></li>
+<li><a href="Артисты.html">Артисты</a></li>
+<li><a href="Контактики.html">Контактики</a></li>
+</ul>
+</nav>
+
+<section id="Пар.html">
+<h2>Песня:Noize MC, Трек «Вселенная бесконечна?», альбом «Новый Альбом», 2012 г.</h2>
+<audio src="static5/Noize_MS_-_Vselennaya_beskonechna.mp3" controls></audio>
+<h2>Оригинал:Группа «The Cranbries», Трек «Empty», альбом «No Need to Argue», 1994 г.</h2>
+<audio src="static5/The_Cranberries_-_Empty.mp3" controls></audio>
+</section>
+
+</div>
+
+<script>
+Object.keys(modals).forEach(function(key) {
+var btn = document.querySelector('[href="#' + key + '"]');
+var modal = modals[key];
+var span = modal.getElementsByClassName("close")[0];
+
+btn.onclick = function() {
+modal.style.display = "block";
+};
+
+span.onclick = function() {
+modal.style.display = "none";
+};
+
+modal.addEventListener("click", function(event) {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+});
+
+window.onclick = function(event) {
+if (event.target == modal) {
+modal.style.display = "none";
+}
+};
+});
+</script>
+</body>
+
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Sampler</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #eee;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        #tracks {
+            margin-top: 20px;
+        }
+
+        .track {
+            background: #222;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        button {
+            margin-right: 10px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        label {
+            margin-right: 10px;
+        }
+
+        input[type="number"] {
+            width: 70px;
+        }
+
+        input[type="range"] {
+            width: 150px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎛 Web Sampler</h1>
+
+<input type="file" id="fileInput" multiple accept="audio/*">
+
+<div id="tracks"></div>
+
+<script>
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const fileInput = document.getElementById("fileInput");
+    const tracksDiv = document.getElementById("tracks");
+
+    fileInput.addEventListener("change", handleFiles);
+
+    function handleFiles(e) {
+        [...e.target.files].forEach(loadAudioFile);
+    }
+
+    async function loadAudioFile(file) {
+        const arrayBuffer = await file.arrayBuffer();
+        const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+        createTrackUI(audioBuffer, file.name);
+    }
+
+    function createTrackUI(buffer, name) {
+        const track = document.createElement("div");
+        track.className = "track";
+
+        track.innerHTML = 
+            <h3>${name}</h3>
+            <label>Start:
+                <input type="number" step="0.1" class="start" value="0">
+            </label>
+            <label>End:
+                <input type="number" step="0.1" class="end" value="${buffer.duration.toFixed(1)}">
+            </label>
+            <br><br>
+            <label>Speed:
+                <input type="range" min="0.5" max="2" step="0.01" class="speed" value="1">
+            </label>
+            <label>Pitch (semitones):
+                <input type="range" min="-12" max="12" step="1" class="pitch" value="0">
+            </label>
+            <br><br>
+            <label>Loop:
+                <input type="checkbox" class="loop">
+            </label>
+            <br><br>
+            <button class="play">▶ Play</button>
+            <button class="stop">⏹ Stop</button>
+        ;
+
+        tracksDiv.appendChild(track);
+
+        const start = track.querySelector(".start");
+        const end = track.querySelector(".end");
+        const speed = track.querySelector(".speed");
+        const pitch = track.querySelector(".pitch");
+        const loop = track.querySelector(".loop");
+        const playBtn = track.querySelector(".play");
+        const stopBtn = track.querySelector(".stop");
+
+        let source = null;
+
+        playBtn.onclick = () => {
+            if (source) {
+                try { source.stop(); } catch (e) {}
+            }
+
+            source = audioCtx.createBufferSource();
+            source.buffer = buffer;
+
+            const playbackRate = parseFloat(speed.value) * Math.pow(2, pitch.value / 12);
+            source.playbackRate.value = playbackRate;
+
+            const startTime = parseFloat(start.value) || 0;
+            const endTime = parseFloat(end.value) || buffer.duration;
+
+            source.loop = loop.checked;
+            source.loopStart = startTime;
+            source.loopEnd = endTime;
+
+            source.connect(audioCtx.destination);
+            source.start(0, startTime);
+        };
+
+        stopBtn.onclick = () => {
+            if (source) {
+                try { source.stop(); } catch (e) {}
+            }
+        };
+    }
+</script>
+
+</body>
+</html>
